@@ -9,21 +9,6 @@
     });
   }
 
-  var note = document.getElementById("drawing-note");
-  var spots = document.querySelectorAll(".hotspot");
-  spots.forEach(function (el) {
-    el.setAttribute("tabindex", "0");
-    el.setAttribute("role", "button");
-    function show() {
-      spots.forEach(function (s) { s.classList.remove("is-on"); });
-      el.classList.add("is-on");
-      if (note) note.textContent = el.getAttribute("data-note") || "";
-    }
-    el.addEventListener("mouseenter", show);
-    el.addEventListener("focus", show);
-    el.addEventListener("click", show);
-  });
-
   document.querySelectorAll(".nav details").forEach(function (d) {
     d.addEventListener("toggle", function () {
       if (!d.open) return;
